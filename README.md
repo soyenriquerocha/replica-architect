@@ -1,17 +1,14 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/hero-dark-static.svg">
-    <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="assets/hero-light-static.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Replica Architect: una app original a la izquierda y tu versión a la derecha, hecha desde cero con tu marca" src="assets/hero-dark.svg" width="100%">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-static.svg">
+    <img alt="Replica Architect: tu equipo para clonar una app y hacerla mejor: diseño, código, pruebas y despliegue" src="assets/hero.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="#inicio-rápido"><img src="https://img.shields.io/badge/Claude_Code-Plugin-FA8625?style=for-the-badge&logo=claude&logoColor=white&labelColor=0A0A0B" alt="Plugin para Claude Code"></a>
+  <a href="#inicio-rápido"><img src="https://img.shields.io/badge/Claude_Code-Plugin-8B5CF6?style=for-the-badge&logo=claude&logoColor=white&labelColor=0A0A0B" alt="Plugin para Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-22C55E?style=for-the-badge&labelColor=0A0A0B" alt="Licencia MIT"></a>
-  <a href="README.md"><img src="https://img.shields.io/badge/Idioma-Espa%C3%B1ol-FA8625?style=for-the-badge&labelColor=0A0A0B" alt="Español"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/Idioma-Espa%C3%B1ol-8B5CF6?style=for-the-badge&labelColor=0A0A0B" alt="Español"></a>
   <a href="README.en.md"><img src="https://img.shields.io/badge/Lang-English-0A0A0B?style=for-the-badge&labelColor=0A0A0B" alt="English"></a>
 </p>
 
@@ -40,6 +37,11 @@ que huela a la original.
 ---
 
 ## Así se ve
+
+<p align="center"><img src="assets/conversacion.svg" alt="Conversación de ejemplo con Replica Architect" width="100%"></p>
+
+<details>
+<summary>Ver la conversación como texto</summary>
 
 ```text
 Tú        /replica-architect:empezar
@@ -76,6 +78,8 @@ Claude    Listo. Tu agente quedó en esta carpeta: CLAUDE.md, memoria/,
           pantallas tiene y qué funciones voy a rehacer».
 ```
 
+</details>
+
 ## Inicio rápido
 
 En tu terminal:
@@ -96,9 +100,16 @@ Después abre **la carpeta de tu proyecto** en Claude Code y escribe `/replica-a
 normales: «quiero hacer mi propia versión de una app». La entrevista toma unos minutos. Si la carpeta ya trae código,
 lo detecta y no te pregunta con qué está hecho.
 
+<p align="center"><img src="assets/como-funciona.svg" alt="Cómo funciona Replica Architect en 5 pasos: entrevista, plan, tu sí, tu agente y mejora semanal" width="100%"></p>
+
 ## Qué te arma
 
 Todo queda en tu proyecto, nunca dentro del plugin:
+
+<p align="center"><img src="assets/tu-agente.svg" alt="La carpeta que arma Replica Architect en tu proyecto" width="100%"></p>
+
+<details>
+<summary>Ver el árbol como texto</summary>
 
 ```
 CLAUDE.md                                quién eres, qué app rehaces, sus reglas y qué skill usar cuándo
@@ -118,6 +129,8 @@ ESTADO.md                                qué se hizo, qué sigue y qué se deci
 env.example                              la lista de llaves, vacía y comentada
 ```
 
+</details>
+
 - **`CLAUDE.md`** es la hoja que Claude lee cada vez que abres la carpeta. Menos de 200 líneas.
 - **`memoria/`** es la libreta de tu agente. Tú la puedes leer y cambiar cuando quieras.
 - **`trabajo/`** guarda cada pieza con un recibo: qué es, de dónde salió cada dato y qué falta.
@@ -126,6 +139,11 @@ env.example                              la lista de llaves, vacía y comentada
 - **Tu código** vive en su propia carpeta (`clon/` si no dices otra), con su propio `.env` para las llaves de tu app.
 
 ## Skills
+
+<p align="center"><img src="assets/skills.svg" alt="Las skills de Replica Architect: lo que dices y lo que pasa" width="100%"></p>
+
+<details>
+<summary>Ver la tabla de skills</summary>
 
 | Lo que dices | Lo que pasa |
 |---|---|
@@ -143,6 +161,8 @@ env.example                              la lista de llaves, vacía y comentada
 | `/replica-architect:despliegue` | `despliegue` corre la compuerta y sube a Vercel, Railway o Supabase solo con tu «sí» |
 | «Evoluciona mi agente» | `evolucionar` revisa tu ritmo y tus resultados y propone cambios a su memoria; aplica con tu «sí» |
 | «Quiero usarlo sin el plugin» | `exportar` copia las skills a tu proyecto (`.claude/skills/`) |
+
+</details>
 
 Cada skill funciona sola también, aunque no hayas hecho la entrevista. `despliegue` solo corre cuando tú escribes su
 comando: Claude nunca la arranca por su cuenta.
@@ -178,6 +198,8 @@ Las llaves de tu app (base de datos, cobros, correo) van en `clon/.env`; las pon
 sale cada una.
 
 ## Cómo te cuida
+
+<p align="center"><img src="assets/guardia.svg" alt="Cada acción pasa por la guardia: pasa, te pregunta o se niega" width="100%"></p>
 
 - **Nada sube a internet sin compuerta y sin tu «sí».** Desplegar, subir a tiendas, publicar un repo o mover dinero
   empieza en borrador. La guardia (un programa que revisa cada acción antes de que pase) te pide permiso y se niega

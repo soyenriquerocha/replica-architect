@@ -43,6 +43,16 @@ Todo cambio que notes va aquí, en español y en palabras simples. Formato:
 - El README avisa que, instalado a nivel usuario, la guardia corre en todos tus proyectos, y corrige qué frena con
   `curl`.
 
+## [1.0.1] · 2026-12-13
+
+### Cambiado
+- Portada nueva con el estilo del Maratón Claude 2026: el nombre del producto en grande («Replica Architect»), el color
+  de la herramienta, los íconos 3D y el monito de tododeia. Una sola portada sirve para tema claro y oscuro, con versión
+  quieta para quien pidió menos movimiento.
+- El README ahora explica con imágenes: la conversación de ejemplo, cómo funciona en 5 pasos, la carpeta que te arma,
+  las skills en tarjetas y qué hace la guardia. El texto original sigue ahí, plegado debajo de cada imagen.
+- `assets/social-preview.png` nuevo, a partir de la portada.
+
 ## [1.0.0] · 2026-12-12
 
 ### Agregado

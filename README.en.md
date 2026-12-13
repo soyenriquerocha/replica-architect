@@ -1,18 +1,15 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/hero-dark-en-static.svg">
-    <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="assets/hero-light-en-static.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark-en.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light-en.svg">
-    <img alt="Replica Architect: an original app on the left and your version on the right, built from scratch with your brand" src="assets/hero-dark-en.svg" width="100%">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-en-static.svg">
+    <img alt="Replica Architect: your team to clone an app and make it better: design, code, tests and deploy" src="assets/hero-en.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="#quick-start"><img src="https://img.shields.io/badge/Claude_Code-Plugin-FA8625?style=for-the-badge&logo=claude&logoColor=white&labelColor=0A0A0B" alt="Claude Code plugin"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Claude_Code-Plugin-8B5CF6?style=for-the-badge&logo=claude&logoColor=white&labelColor=0A0A0B" alt="Claude Code plugin"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge&labelColor=0A0A0B" alt="MIT License"></a>
   <a href="README.md"><img src="https://img.shields.io/badge/Idioma-Espa%C3%B1ol-0A0A0B?style=for-the-badge&labelColor=0A0A0B" alt="Español"></a>
-  <a href="README.en.md"><img src="https://img.shields.io/badge/Lang-English-FA8625?style=for-the-badge&labelColor=0A0A0B" alt="English"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/Lang-English-8B5CF6?style=for-the-badge&labelColor=0A0A0B" alt="English"></a>
 </p>
 
 <p align="center"><b>Your own version of the app you admire, built from scratch and with your brand.</b></p>
@@ -40,6 +37,11 @@ that lets nothing through that smells like the original.
 ---
 
 ## What it looks like
+
+<p align="center"><img src="assets/conversacion-en.svg" alt="Example conversation with Replica Architect" width="100%"></p>
+
+<details>
+<summary>Show the conversation as text</summary>
 
 ```text
 You       /replica-architect:empezar
@@ -76,6 +78,8 @@ Claude    Done. Your agent lives in this folder: CLAUDE.md, memoria/,
           which features I'm going to rebuild».
 ```
 
+</details>
+
 ## Quick start
 
 In your terminal:
@@ -96,9 +100,16 @@ Then open **your project folder** in Claude Code and type `/replica-architect:em
 want to make my own version of an app». The interview takes a few minutes. If the folder already has code, it detects
 it and doesn't ask what it's built with.
 
+<p align="center"><img src="assets/como-funciona-en.svg" alt="How Replica Architect works in 5 steps: interview, plan, your yes, your agent and weekly improvement" width="100%"></p>
+
 ## What it sets up
 
 Everything stays in your project, never inside the plugin:
+
+<p align="center"><img src="assets/tu-agente-en.svg" alt="The folder Replica Architect builds in your project" width="100%"></p>
+
+<details>
+<summary>Show the tree as text</summary>
 
 ```
 CLAUDE.md                                who you are, which app you're rebuilding, its rules and which skill to use when
@@ -118,6 +129,8 @@ ESTADO.md                                what was done, what's next and what was
 env.example                              the list of keys, empty and commented
 ```
 
+</details>
+
 - **`CLAUDE.md`** is the sheet Claude reads every time you open the folder. Under 200 lines.
 - **`memoria/`** is your agent's notebook. You can read it and change it whenever you want.
 - **`trabajo/`** keeps each piece with a receipt: what it is, where each data point came from and what's missing.
@@ -126,6 +139,11 @@ env.example                              the list of keys, empty and commented
 - **Your code** lives in its own folder (`clon/` unless you say otherwise), with its own `.env` for your app's keys.
 
 ## Skills
+
+<p align="center"><img src="assets/skills-en.svg" alt="Replica Architect skills: what you say and what happens" width="100%"></p>
+
+<details>
+<summary>Show the skills table</summary>
 
 | What you say | What happens |
 |---|---|
@@ -143,6 +161,8 @@ env.example                              the list of keys, empty and commented
 | `/replica-architect:despliegue` | `despliegue` runs the gate and ships to Vercel, Railway or Supabase only with your «yes» |
 | «Evolve my agent» | `evolucionar` reviews your pace and results and proposes changes to its memory; applies them with your «yes» |
 | «I want to use it without the plugin» | `exportar` copies the skills into your project (`.claude/skills/`) |
+
+</details>
 
 Every skill also works on its own, even if you didn't do the interview. `despliegue` only runs when you type its
 command: Claude never starts it by itself.
@@ -178,6 +198,8 @@ Your app's keys (database, payments, email) go in `clon/.env`; you put them ther
 each one comes from.
 
 ## How it protects you
+
+<p align="center"><img src="assets/guardia-en.svg" alt="Every action goes through the guard: it goes through, asks you or refuses" width="100%"></p>
 
 - **Nothing goes online without the gate and your «yes».** Deploying, uploading to stores, publishing a repo or
   moving money starts as a draft. The guard (a program that checks every action before it happens) asks for your

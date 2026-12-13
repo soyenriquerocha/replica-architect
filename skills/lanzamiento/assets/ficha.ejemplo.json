@@ -1,0 +1,15 @@
+{
+  "app_store": {
+    "nombre": "Tilde: tus hábitos diarios",
+    "subtitulo": "Marca el día, cuida tu racha",
+    "texto_promocional": "Nuevo: recordatorios que respetan tu horario de clases y una racha que perdona un día flojo a la semana.",
+    "palabras_clave": "rutina,constancia,metas,estudio,agenda,seguimiento,costumbres,disciplina",
+    "descripcion": "Tilde te ayuda a sostener tus hábitos sin culpa.\n\nCrea un hábito en dos toques, márcalo cuando lo cumplas y mira cómo crece tu racha. Si un día no puedes, tu racha no se rompe por un tropiezo: tienes un día de gracia por semana.\n\nHecha en español, con precios en tu moneda.",
+    "novedades": "Ahora puedes cambiar la hora de cada recordatorio desde la lista."
+  },
+  "google_play": {
+    "titulo": "Tilde: hábitos y rachas",
+    "descripcion_corta": "Crea hábitos, márcalos cada día y cuida tu racha, con un día de gracia semanal.",
+    "descripcion_completa": "Tilde te ayuda a sostener tus hábitos sin culpa.\n\nCrea un hábito en dos toques, márcalo cuando lo cumplas y mira cómo crece tu racha. Si un día no puedes, tu racha no se rompe por un tropiezo: tienes un día de gracia por semana.\n\nHecha en español, con precios en tu moneda."
+  }
+}

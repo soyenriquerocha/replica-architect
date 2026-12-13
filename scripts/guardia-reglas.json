@@ -1,0 +1,290 @@
+{
+  "nombre": "guardia de Replica Architect",
+  "descripcion": "Reglas de Replica Architect: las de la serie Architect más las del dominio (nube, tiendas, cobros, navegador fuera de localhost, desarmar la app original, scraping de tiendas y reseñas). Los patrones son regex de JavaScript (sin distinguir mayúsculas, salvo las reglas con «distinguir_mayusculas»: true, como copiar-sitio, donde -p no es -P). bash mira el comando; mcp mira «nombre argumentos-en-JSON»; escritura mira «ruta\\ntexto». bloquear_sin_variable va en true porque aquí lo que pide «sí» es desplegar o mover dinero: sin ARQ_SI=1 se niega y Claude enseña primero el plan; con ARQ_SI=1 todavía se le pregunta a la persona.",
+  "variable_si": "ARQ_SI",
+  "bloquear_sin_variable": true,
+  "pedir_si": [
+    {
+      "id": "supabase-remoto",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?supabase(?:@\\S+)?\\s+(?:(?:--workdir|--project-ref|--profile|--db-url|--network-id|--dns-resolver|-o|--output)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*(?:db\\s+push\\b|db\\s+reset\\b[^;&|\\n]*--(?:linked|db-url)|migration\\s+(?:up|repair)\\b[^;&|\\n]*--(?:linked|db-url)|functions\\s+(?:deploy|delete)\\b|secrets\\s+(?:set|unset)\\b|projects\\s+(?:create|delete)\\b|branches\\s+(?:create|delete)\\b|storage\\s+(?:rm|mv)\\b)",
+      "motivo": "Esto cambia tu base de datos, tus archivos o tus funciones de Supabase en la nube (no en tu compu) y puede borrar datos o costar."
+    },
+    {
+      "id": "bd-remota",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:prisma\\s+(?:migrate\\s+(?:deploy|reset)|db\\s+(?:push|execute))\\b|drizzle-kit\\s+(?:push|migrate|drop)\\b|(?:psql|pg_restore)\\b[^;&|\\n]*(?:supabase\\.co|pooler\\.supabase\\.com|railway\\.app|rlwy\\.net|neon\\.tech|amazonaws\\.com|render\\.com|\\$\\{?[A-Z_]*(?:DATABASE|DB)_?URL\\b|postgres(?:ql)?:\\/\\/[^\\s@]*@(?!localhost|127\\.0\\.0\\.1|\\[::1\\])))",
+      "motivo": "Esto corre cambios sobre una base de datos (prisma db push, drizzle-kit push, psql con la dirección de tu variable o de la nube). Si es la de producción, afecta a tus usuarios reales."
+    },
+    {
+      "id": "expo-eas",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:eas(?:-cli)?(?:@\\S+)?\\s+(?:-\\S+\\s+)*(?:build|submit|update|deploy)\\b|expo(?:-cli)?(?:@\\S+)?\\s+(?:-\\S+\\s+)*(?:publish|upload:(?:ios|android))\\b)",
+      "motivo": "EAS compila tu app en la nube (gasta créditos de compilación), la manda a las tiendas o publica una actualización a tus usuarios (también el viejo «expo publish»)."
+    },
+    {
+      "id": "tiendas-subir",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:fastlane(?![\\w.-])(?!\\s+(?:--version|-v|lanes|list|actions|action|docs|env|help|--help)\\b)|xcrun\\s+altool\\b[^;&|\\n]*--upload-(?:app|package)\\b|xcrun\\s+notarytool\\s+submit\\b)",
+      "motivo": "Esto sube tu app a App Store Connect o a Google Play, donde la ve su equipo de revisión."
+    },
+    {
+      "id": "pagos-cli",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?stripe\\s+(?:[^;&|\\n]*\\s)?(?:--live\\b|(?:products|prices|customers|subscriptions|payment_links|coupons|promotion_codes|invoices|refunds|webhook_endpoints|payouts|transfers)\\s+(?:create|update|delete|cancel|pay|finalize)\\b|(?:post|delete)\\s+\\/v\\d)",
+      "motivo": "Esto crea o cambia cosas en tu cuenta de Stripe (productos, precios, cobros). En modo real mueve dinero de verdad."
+    },
+    {
+      "id": "otros-despliegues",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:wrangler(?:@\\S+)?\\s+(?:(?:-c|--config|-e|--env|--cwd)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*(?:deploy|publish|pages\\s+deploy|secret\\s+put|d1\\s+migrations\\s+apply)\\b|firebase(?:-tools)?(?:@\\S+)?\\s+(?:(?:-P|--project|--config|--token|--account)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*deploy\\b)",
+      "motivo": "Desplegar en Cloudflare o Firebase publica tu app en internet."
+    },
+    {
+      "id": "repo-publico",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?gh\\s+(?:(?:-R|--repo)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*repo\\s+(?:create\\b[^;&|\\n]*--public\\b|edit\\b[^;&|\\n]*--visibility[=\\s]+public\\b)",
+      "motivo": "Esto deja tu código a la vista de todo internet. Antes corre el barrido de marca y revisa que no haya llaves."
+    },
+    {
+      "id": "navegador-fuera-de-casa-bash",
+      "tipo": "bash",
+      "patron": "(?:playwright\\s+(?:open|codegen|screenshot|pdf)\\b|--headless\\b[^;&|\\n]*(?:--screenshot|--dump-dom|--print-to-pdf))[^;&|\\n]*\\bhttps?:\\/\\/(?!(?:localhost|127\\.0\\.0\\.1|\\[::1\\]|0\\.0\\.0\\.0)(?::\\d+)?(?:[\\/?#\\s\"']|$))",
+      "motivo": "Vas a abrir con un navegador automático una página que no es tu clon en esta compu. Aprueba solo si es TU dominio: a la app original no se entra con robots, sus pantallas las capturas tú con tu cuenta."
+    },
+    {
+      "id": "pruebas-fuera-de-casa",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:playwright\\s+test\\b|cypress\\s+(?:run|open)\\b|(?:npm|pnpm|yarn|bun)\\s+(?:run\\s+)?(?:test|e2e)[\\w:.-]*))(?=[\\s\\S]*(?:(?<![\\w-])\\w*URL\\w*=|--base-?url[=\\s]+|baseUrl=)[\"']?https?:\\/\\/(?!(?:localhost|127\\.0\\.0\\.1|\\[::1\\]|0\\.0\\.0\\.0)(?::\\d+)?(?:[\\/?#\\s\"',]|$)))",
+      "motivo": "Vas a correr las pruebas automáticas contra una dirección que no es tu clon en esta compu (BASE_URL, --base-url o baseUrl). Aprueba solo si es TU dominio: a la app original no se le corren robots."
+    },
+    {
+      "id": "navegador-fuera-de-casa-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:playwright|puppeteer|browser|chrome|selenium)\\S*__\\S*(?:navigate|goto|open|new_page|new_tab)\\S*\\s[\\s\\S]*\"url\"\\s*:\\s*\"(?!https?:\\/\\/(?:localhost|127\\.0\\.0\\.1|\\[::1\\]|0\\.0\\.0\\.0)(?::\\d+)?(?:[\\/?#\"]))",
+      "motivo": "Vas a abrir con un navegador automático una página que no es tu clon en esta compu. Aprueba solo si es TU dominio: a la app original no se entra con robots, sus pantallas las capturas tú con tu cuenta."
+    },
+    {
+      "id": "rastreo-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:scrap|crawl|firecrawl|apify)\\S*__\\S+",
+      "motivo": "Esta herramienta rastrea o raspa páginas web (Firecrawl, Apify u otra). Aprueba solo si va sobre TU sitio o sobre una fuente pública que lo permite: a la app original no se le pasan robots."
+    },
+    {
+      "id": "navegador-en-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer))(?=[\\s\\S]*(?:goto|navigate|\\.get|\\.open|new_page|base_?url)\\s*[(:=]\\s*[\"'`]https?:\\/\\/(?!(?:localhost|127\\.0\\.0\\.1|\\[::1\\]|0\\.0\\.0\\.0)(?::\\d+)?(?:[\\/?#\"'`]|$)))",
+      "motivo": "Este archivo usa un navegador automático y lo manda a una dirección que no es tu clon en esta compu. Aprueba solo si es TU dominio: a la app original no se entra con robots."
+    },
+    {
+      "id": "mcp-vercel",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*vercel\\S*__(?!(?:get|list|search|check|read|describe|query|inspect|web_fetch)_)\\S+",
+      "motivo": "Esta herramienta de Vercel despliega o cambia algo de tu proyecto (dominios, variables, compras). Publica en internet y puede costar."
+    },
+    {
+      "id": "mcp-supabase-sql",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*supabase\\S*__execute_sql\\s[\\s\\S]*\\b(?:insert|update|delete|drop|alter|truncate|create|grant|revoke|merge|call|copy)\\b",
+      "motivo": "Este SQL escribe, cambia o borra en tu base de datos de Supabase en la nube."
+    },
+    {
+      "id": "mcp-supabase",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*supabase\\S*__(?!(?:get|list|search|query|generate_typescript)_|execute_sql\\s)\\S+",
+      "motivo": "Esta herramienta de Supabase aplica migraciones, despliega funciones o crea, pausa o borra proyectos y ramas. Cambia tu nube y puede costar."
+    },
+    {
+      "id": "mcp-railway",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*railway\\S*__(?!(?:get|list|describe|search|fetch|check|audit|http|railql)-|(?:whoami|domain-status|environment-status)\\s)\\S+",
+      "motivo": "Esta herramienta de Railway despliega, reinicia, crea o borra servicios, bases o dominios. Publica en internet y puede costar."
+    },
+    {
+      "id": "mcp-stripe",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*stripe\\S*__(?!(?:get|search|list|retrieve)_|(?:stripe_api_search|stripe_api_details|stripe_api_read|stripe_analytics|stripe_directory_search|stripe_implementation_planner)\\s)\\S+",
+      "motivo": "Esta herramienta de Stripe escribe en tu cuenta (productos, precios, cobros, reembolsos) o mueve dinero."
+    },
+    {
+      "id": "mcp-mercadopago",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*mercado[_-]?pago\\S*__(?!(?:search|quality|notifications_history|application_list|list)(?:[_-]|\\s))\\S+",
+      "motivo": "Esta herramienta de Mercado Pago crea o cambia algo en tu cuenta (aplicaciones, avisos de pago, usuarios de prueba, dinero de prueba)."
+    },
+    {
+      "id": "vercel",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?vercel(?:@\\S+)?(?![\\w.\\/-])(?!\\s+(?:(?:--cwd|--scope|-S|--token|-t|-A|--local-config|-Q|--global-config)\\s+(?!-)[^\\s;&|]+\\s+)*(?:--version|-v|whoami|login|logout|help|--help|dev|ls|list|inspect|logs|link|pull|env\\s+(?:ls|list|pull))\\b)",
+      "motivo": "Desplegar en Vercel publica tu sitio en internet; agregar o quitar variables (vercel env add/rm) cambia lo que usa tu sitio en producción."
+    },
+    {
+      "id": "railway-up",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:railway|@railway\\/cli)(?:@\\S+)?\\s+(?:(?:-s|--service|-e|--environment|-p|--project)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*(?:up|deploy|redeploy|down|add|init|domain|volume|delete|variables?\\b[^;&|\\n]*--set)\\b",
+      "motivo": "Esto despliega en Railway, crea un proyecto, una base o un dominio, borra un volumen o cambia variables: publica en internet, puede borrar datos y puede costar."
+    },
+    {
+      "id": "fly-deploy",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:fly|flyctl)\\s+(?:(?:-a|--app|-c|--config|-t|--access-token|-o|--org|-r|--region)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*(?:deploy|launch|destroy|scale|apps\\s+destroy|machines?\\s+run)\\b",
+      "motivo": "Desplegar en Fly publica tu app en internet y puede costar."
+    },
+    {
+      "id": "netlify-deploy",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?netlify(?:-cli)?(?:@\\S+)?\\s+(?:(?:--cwd|--auth|--filter)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*deploy\\b",
+      "motivo": "Desplegar en Netlify publica tu sitio en internet."
+    },
+    {
+      "id": "git-push",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?git\\s+(?:(?:-C|-c|--git-dir|--work-tree|--namespace|--config-env|--exec-path)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*push\\b",
+      "motivo": "Subir commits a GitHub puede ser un despliegue: si conectaste Vercel o Railway a tu repo, un push a la rama principal publica tu app sin pasar por la compuerta. Corre antes la compuerta de la skill despliegue."
+    },
+    {
+      "id": "gh-release",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?gh\\s+(?:(?:-R|--repo)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*release\\s+(?:create|upload|edit|delete)\\b",
+      "motivo": "Una release de GitHub se publica para todo el que siga el repo."
+    },
+    {
+      "id": "scripts-de-despliegue",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:npm|pnpm|yarn|bun)\\s+(?:(?:--prefix|-C|--dir|--filter|-w|--workspace|--cwd)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*(?:run(?:-script)?\\s+(?:deploy|release|publish|ship)|(?:deploy|release|ship))(?:[:._-][\\w:.-]*)?(?![\\w-])",
+      "motivo": "Ese script de package.json (deploy, release, publish) casi siempre llama a vercel, railway, supabase o a una tienda por dentro: publica igual que el comando directo. Revisa qué corre antes de aprobarlo."
+    },
+    {
+      "id": "gh-workflow",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?gh\\s+(?:(?:-R|--repo)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*workflow\\s+run\\b",
+      "motivo": "Lanzar un workflow de GitHub Actions a mano suele ser el despliegue (deploy.yml, release.yml): publica sin pasar por la compuerta."
+    },
+    {
+      "id": "api-de-proveedor",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:curl|wget|https?|httpie|xh)\\s)(?:(?=[\\s\\S]*https?:\\/\\/api\\.vercel\\.com\\/v\\d+\\/integrations\\/deploy\\/)|(?=[\\s\\S]*https?:\\/\\/(?:api\\.vercel\\.com|api\\.stripe\\.com|api\\.mercadopago\\.com|backboard\\.railway\\.(?:app|com)|api\\.netlify\\.com|api\\.supabase\\.com)(?:[\\/?#:\\s\"']|$))(?=[\\s\\S]*(?:\\s-X\\s*[\"']?(?:POST|PUT|PATCH|DELETE)\\b|--request[=\\s]+[\"']?(?:POST|PUT|PATCH|DELETE)\\b|\\s(?:-d|-F|-T)(?=[\\s\"'=@])|--data(?:-[\\w-]+)?\\b|--form\\b|--json\\b|--upload-file\\b|--post-(?:data|file)\\b|--method[=\\s]+(?:POST|PUT|PATCH|DELETE)\\b|(?:^|\\s)(?:https?|xh)\\s+(?:-\\S+\\s+)*(?:POST|PUT|PATCH|DELETE)\\b)))",
+      "motivo": "Esa llamada escribe en la API de tu proveedor (un deploy hook de Vercel, un cobro de Stripe o Mercado Pago, un cambio en Railway, Netlify o Supabase): publica o mueve dinero igual que su CLI."
+    },
+    {
+      "id": "npm-publish",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:npm|pnpm|yarn(?:\\s+npm)?|bun)\\s+(?:(?:--prefix|-C|--dir|--filter|-w|--workspace|--cwd)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*publish\\b",
+      "motivo": "Publicar un paquete en npm es público y no se puede despublicar del todo."
+    },
+    {
+      "id": "docker-push",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:docker|podman)\\s+(?:(?:-H|--host|--context|--config|-c|-l|--log-level)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*(?:(?:image\\s+)?push\\b|(?:buildx\\s+)?build\\b[^;&|\\n]*\\s--push\\b|compose\\s+(?:(?:-f|--file|-p|--project-name|--env-file|--profile)\\s+(?!-)[^\\s;&|]+\\s+|-\\S+\\s+)*push\\b)",
+      "motivo": "Subir una imagen a un registro la publica (y a veces es pública)."
+    },
+    {
+      "id": "tunel",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:ngrok|cloudflared|localtunnel|lt\\s+--port)\\b",
+      "motivo": "Un túnel abre tu computadora a internet."
+    },
+    {
+      "id": "mcp-efecto",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate)_)\\S*?(?:(?<=__)|_)(?:posts_create|publish|send|reply|forward|messages_send|create_campaign|create_ad|activate|boost|cross_post|order|purchase|pay|charge|transfer|submit|enviar|publicar|pagar|comprar)(?=[_\\s])",
+      "motivo": "Esta herramienta publica, manda o reenvía un mensaje, crea o activa una campaña o un anuncio (gasta dinero), paga, hace un pedido o envía algo en tu nombre."
+    }
+  ],
+  "negar_siempre": [
+    {
+      "id": "scraping-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver|--headless|headless_?(?:shell|chrome)|(?:curl|wget|http|httpie)\\b[^\\n]*?(?:\\s-b\\s|\\s--cookie|--load-cookies|\\bcookie:|\\bcookies?\\.txt)))(?=[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl))",
+      "motivo": "Automatizar un navegador (Playwright, Puppeteer, Selenium, Chrome --headless) o usar curl con tus cookies sobre Instagram, YouTube, LinkedIn o Google Maps va contra sus Términos de Servicio y puede costarte la cuenta. Los datos entran por lo que tú pegas o exportas, por la API oficial con tu propia llave, o por un conector MCP que tú conectaste."
+    },
+    {
+      "id": "scraping-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:playwright|puppeteer|browser|chrome|selenium|scrap|crawl|firecrawl|apify)\\S*\\s[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl)",
+      "motivo": "Abrir Instagram, YouTube, LinkedIn o Google Maps con un navegador automático o un scraper va contra sus Términos de Servicio y puede costarte la cuenta. Usa lo que tú exportas, la API oficial con tu llave, o un conector oficial."
+    },
+    {
+      "id": "scraping-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver))(?=[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl))",
+      "motivo": "No escribas código que automatice un navegador sobre Instagram, YouTube, LinkedIn o Google Maps: va contra sus Términos de Servicio. Usa exportaciones, la API oficial con la llave de la persona, o un conector MCP oficial."
+    },
+    {
+      "id": "mcp-mercadopago-credenciales",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*mercado[_-]?pago\\S*__get_credentials(?=[_\\s])",
+      "motivo": "Las llaves no son para Claude: esta herramienta devuelve tus credenciales de Mercado Pago. Cópialas tú desde tu panel a tu archivo .env."
+    },
+    {
+      "id": "desarmar-original",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:apktool|jadx(?:-gui)?|dex2jar|d2j-dex2jar|baksmali|frida(?:-trace|-ps)?|objection|class-dump|ipatool|ghidra\\S*|radare2|mitmproxy|mitmdump|mitmweb|webcrack|wakaru|debundle|unwebpack\\S*|sourcemapper|shuji|source-map-unpack|restore-source-tree|reverse-sourcemap)(?![\\w-])",
+      "motivo": "Desarmar una app (descompilarla, interceptar su tráfico o reconstruir su código desde sus paquetes) no es leer una fuente pública: puede romper sus términos y la ley. Tu réplica se hace viendo qué hace la app, no cómo está escrita por dentro."
+    },
+    {
+      "id": "paquetes-ajenos",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:curl|wget|aria2c|httpie|http|https)\\b[^\\n;&|]*\\bhttps?:\\/\\/(?!(?:localhost|127\\.0\\.0\\.1|\\[::1\\]|0\\.0\\.0\\.0)(?::\\d+)?[\\/?#])(?!(?:unpkg\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|esm\\.sh|registry\\.npmjs\\.org)[\\/?#])[^\\s\"']+?\\.(?:[cm]?js|map|apk|apks|ipa|aab|xapk)(?=[?#\"'\\s]|$)",
+      "motivo": "No se bajan los archivos de código (.js, .map), los mapas de código ni los instaladores (.apk, .ipa) de otra app para estudiarlos. Las fuentes son lo público que cualquiera lee (ayuda, precios, novedades) y lo que tú ves con tu propia cuenta. Las librerías públicas se instalan con npm."
+    },
+    {
+      "id": "copiar-sitio",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:[Hh][Tt][Tt][Rr][Aa][Cc][Kk](?![\\w-])|[Ww][Gg][Ee][Tt]2?(?![\\w-])(?=[^\\n;&|]*\\s(?:--recursive|--mirror|--page-requisites|-(?!-)(?!n[a-zA-Z](?:[\\s=]|$))[a-zA-Z]*[rmp][a-zA-Z]*)(?=[\\s=]|$))(?![^\\n;&|]*\\s[\"']?(?:[Hh][Tt][Tt][Pp][Ss]?:\\/\\/)?(?:[Ll][Oo][Cc][Aa][Ll][Hh][Oo][Ss][Tt]|127\\.0\\.0\\.1|\\[::1\\]|0\\.0\\.0\\.0)(?::\\d+)?(?:[\\/?#\\s\"']|$)))",
+      "distinguir_mayusculas": true,
+      "motivo": "Copiar un sitio entero (wget -r, --mirror, -p o httrack) baja también sus archivos de código. A la original no se le saca copia: se estudia lo público y lo que ves con tu cuenta. Si es TU sitio en esta compu, usa localhost."
+    },
+    {
+      "id": "tiendas-resenas-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver)|--headless|headless_?(?:shell|chrome)|(?:curl|wget|http|httpie)\\b[^\\n]*?(?:\\s-b\\s|\\s--cookie|--load-cookies|\\bcookie:|\\bcookies?\\.txt)))(?=[\\s\\S]*(?:apps\\.apple\\.com|itunes\\.apple\\.com|play\\.google\\.com|g2\\.com|capterra\\.[a-z.]+|trustpilot\\.[a-z.]+|producthunt\\.com|reddit\\.com))",
+      "motivo": "Automatizar un navegador o usar tus cookies sobre las tiendas de apps o los sitios de reseñas va contra sus términos. Las fichas y las reseñas entran porque tú las pegas o las exportas."
+    },
+    {
+      "id": "tiendas-resenas-descarga",
+      "tipo": "bash",
+      "patron": "(?<![\\w.@-])(?:[^\\s;&|\"'`]*\\/)?(?:curl|wget|aria2c|httpie|http|https)\\b[^\\n;&|]*\\bhttps?:\\/\\/(?:[\\w-]+\\.)*(?:apps\\.apple\\.com|itunes\\.apple\\.com|play\\.google\\.com|g2\\.com|capterra\\.[a-z.]+|trustpilot\\.[a-z.]+|producthunt\\.com|reddit\\.com)",
+      "motivo": "Bajar con curl o wget las páginas, los feeds o los datos de las tiendas de apps o de los sitios de reseñas es scraping, aunque no haya navegador. Las fichas y las reseñas entran porque tú las pegas o las exportas."
+    },
+    {
+      "id": "tiendas-resenas-librerias",
+      "tipo": "bash",
+      "patron": "(?:google[-_]play[-_]scraper|app[-_]store[-_]scraper|itunes[-_]app[-_]scraper|play[-_]scraper|app[-_]?store[-_]reviews?[-_]scraper|google[-_]play[-_]reviews?|app[-_]reviews[-_]scraper)",
+      "motivo": "Esas librerías bajan fichas y reseñas de las tiendas de apps con un robot: van contra sus términos. Las reseñas entran porque tú las pegas o las exportas."
+    },
+    {
+      "id": "tiendas-resenas-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:playwright|puppeteer|browser|chrome|selenium|scrap|crawl|firecrawl|apify)\\S*\\s[\\s\\S]*(?:apps\\.apple\\.com|itunes\\.apple\\.com|play\\.google\\.com|g2\\.com|capterra\\.[a-z.]+|trustpilot\\.[a-z.]+|producthunt\\.com|reddit\\.com|app[-_ ]?store|google[-_ ]?play|play[-_ ]?store|itunes|reviews?[-_ ]?scraper|trustpilot|capterra)",
+      "motivo": "Abrir las tiendas de apps o los sitios de reseñas con un navegador automático, un scraper o un actor de Apify de tiendas o reseñas va contra sus términos. Las fichas y las reseñas entran porque tú las pegas o las exportas."
+    },
+    {
+      "id": "tiendas-resenas-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)(?:(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver))(?=[\\s\\S]*(?:apps\\.apple\\.com|itunes\\.apple\\.com|play\\.google\\.com|g2\\.com|capterra\\.[a-z.]+|trustpilot\\.[a-z.]+|producthunt\\.com|reddit\\.com))|[\\s\\S]*(?:google[-_]play[-_]scraper|app[-_]store[-_]scraper|itunes[-_]app[-_]scraper|play[-_]scraper|app[-_]?store[-_]reviews?[-_]scraper|google[-_]play[-_]reviews?|app[-_]reviews[-_]scraper))",
+      "motivo": "No escribas código que automatice un navegador sobre tiendas de apps o sitios de reseñas, ni que use librerías que bajan sus fichas o reseñas: va contra sus términos. Usa lo que la persona pega o exporta."
+    }
+  ],
+  "web": {
+    "descripcion": "Las lee scripts/guardia-web.mjs en cada WebFetch. Cada patrón se prueba contra la URL completa, sin distinguir mayúsculas. Se niegan siempre, también con ARQ_SI=1 y en cualquier modo.",
+    "negar_siempre": [
+      {
+        "id": "web-codigo-ajeno",
+        "patron": "^https?:\\/\\/(?!(?:localhost|127\\.0\\.0\\.1|\\[::1\\]|0\\.0\\.0\\.0)(?::\\d+)?[\\/?#])(?!(?:unpkg\\.com|cdn\\.jsdelivr\\.net|cdnjs\\.cloudflare\\.com|esm\\.sh)[\\/?#])[^?#\\s]+\\.(?:[cm]?js|map|apk|apks|ipa|aab|xapk)(?:[?#]|$)",
+        "motivo": "Eso es un archivo de código, un mapa de código o un instalador de una app: no se leen para estudiar cómo está hecha. Lee sus páginas públicas (ayuda, precios, novedades)."
+      },
+      {
+        "id": "web-tiendas-resenas",
+        "patron": "^https?:\\/\\/(?:[\\w-]+\\.)*(?:apps\\.apple\\.com|itunes\\.apple\\.com|play\\.google\\.com(?!\\/console)|g2\\.com|capterra\\.[a-z.]+|trustpilot\\.[a-z.]+|producthunt\\.com|reddit\\.com)(?::\\d+)?(?:[\\/?#]|$)",
+        "motivo": "Las fichas de las tiendas de apps y los sitios de reseñas no se leen con herramientas automáticas: la persona copia y pega lo que necesita (la ficha, las reseñas)."
+      },
+      {
+        "id": "web-api-interna",
+        "patron": "^https?:\\/\\/(?!(?:[\\w-]+\\.)*(?:playwright\\.dev|nodejs\\.org|developer\\.mozilla\\.org|vuejs\\.org|react\\.dev|expo\\.dev)(?::\\d+)?(?:[\\/?#]|$))(?![^?#\\s]*\\/(?:docs|reference)(?:[\\/?#]|$))(?:api[.-][^\\/?#\\s]+|(?!(?:docs|developers?)[.-])[^\\/?#\\s]+\\/(?:[^?#\\s]*\\/)?(?:api|graphql|internal|admin|private)(?:[\\/?#]|$))",
+        "motivo": "Esa dirección parece la API interna o un panel de la app, no una página para leer. Usa la documentación pública (un sitio docs. o developer.) o lo que ves con tu cuenta.",
+        "nota": "No cuenta como API interna: una ruta con /docs/ o /reference/ (supabase.com/docs/guides/api, playwright.dev/docs/api/…) ni seis sitios de documentación que publican su referencia bajo /api/ sin ese prefijo (Playwright, Node.js, MDN, Vue, React y Expo). Lista corta a propósito: otro sitio de documentación se lee por su docs./developer. o por su ruta /docs/."
+      }
+    ]
+  }
+}

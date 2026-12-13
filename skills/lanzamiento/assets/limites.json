@@ -1,0 +1,16 @@
+{
+  "descripcion": "Límites de cada campo de la ficha, copiados de la ayuda oficial de cada tienda el día indicado en «verificado». Son hechos de la tienda, no opiniones: si la tienda los cambia, se actualiza aquí con la nueva fecha. Un campo con limite o verificado en null se reporta s/d (sin dato) y no se adivina. «unidad» dice cómo cuenta la tienda: caracteres (grafemas, como los ve una persona) o bytes (UTF-8).",
+  "app_store": {
+    "descripcion": { "limite": 4000, "unidad": "caracteres", "corto": false, "fuente": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information", "verificado": "2026-12-12" },
+    "nombre": { "limite": 30, "unidad": "caracteres", "corto": true, "fuente": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-information", "verificado": "2026-12-12" },
+    "novedades": { "limite": 4000, "unidad": "caracteres", "corto": false, "fuente": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information", "verificado": "2026-12-12" },
+    "palabras_clave": { "limite": 100, "unidad": "bytes", "corto": true, "fuente": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information", "verificado": "2026-12-12" },
+    "subtitulo": { "limite": 30, "unidad": "caracteres", "corto": true, "fuente": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-information", "verificado": "2026-12-12" },
+    "texto_promocional": { "limite": 170, "unidad": "caracteres", "corto": true, "fuente": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information", "verificado": "2026-12-12" }
+  },
+  "google_play": {
+    "descripcion_completa": { "limite": 4000, "unidad": "caracteres", "corto": false, "fuente": "https://support.google.com/googleplay/android-developer/answer/9859152", "verificado": "2026-12-12" },
+    "descripcion_corta": { "limite": 80, "unidad": "caracteres", "corto": true, "fuente": "https://support.google.com/googleplay/android-developer/answer/9859152", "verificado": "2026-12-12" },
+    "titulo": { "limite": 30, "unidad": "caracteres", "corto": true, "fuente": "https://support.google.com/googleplay/android-developer/answer/9859152", "verificado": "2026-12-12" }
+  }
+}

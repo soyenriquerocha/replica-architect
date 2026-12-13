@@ -1,0 +1,94 @@
+{
+  "descripcion": "Léxico de quejas y pedidos de Replica Architect (propio, en español primero). Son palabras y frases llanas, no expresiones regulares: resenas.mjs las normaliza (minúsculas, sin acentos) y las busca por palabra completa. Un asterisco al final de una palabra acepta cualquier terminación (bug* = bug, bugs, buggy). «excepto» anula el tema si aparece en la misma oración. Crece con lexico-extra.json del proyecto.",
+  "version": 1,
+  "temas": [
+    {
+      "nombre": "precio",
+      "es": ["carisimo", "carisima", "muy caro", "muy cara", "demasiado caro", "no vale lo que cuesta", "subieron el precio", "cuesta un ojo", "precio excesivo", "sale caro"],
+      "en": ["overpriced", "too expensive", "not worth the money", "price hike", "raised the price", "costs too much"],
+      "excepto": ["buen precio", "precio justo", "vale cada peso", "worth every penny"]
+    },
+    {
+      "nombre": "cobros",
+      "es": ["me cobraron", "cobro doble", "no puedo cancelar", "cobro sin avisar", "reembolso", "me siguen cobrando", "cargo no reconocido", "cancelar la suscripcion", "renovacion automatica"],
+      "en": ["charged me", "double charged", "can t cancel", "refund", "unauthorized charge", "still charging"],
+      "excepto": ["me devolvieron rapido", "refund was quick"]
+    },
+    {
+      "nombre": "fallas",
+      "es": ["se cierra sola", "se traba", "no abre", "se congela", "pantalla en blanco", "deja de funcionar", "no funciona", "se reinicia", "se crashea", "marca error"],
+      "en": ["crash*", "freezes", "won t open", "stopped working", "bug*", "glitch*"],
+      "excepto": ["ya lo arreglaron", "ya quedo arreglado", "fixed now"]
+    },
+    {
+      "nombre": "lentitud",
+      "es": ["lenta", "lento", "lentisima", "tarda mucho", "tarda en cargar", "se tarda", "va lento", "se pone lenta", "demora"],
+      "en": ["slow", "laggy", "takes forever", "loading forever", "sluggish", "lags"],
+      "excepto": ["ya no esta lenta", "mas rapida que antes"]
+    },
+    {
+      "nombre": "perdida-de-datos",
+      "es": ["perdi mis datos", "se borro", "se borraron", "perdi todo", "desaparecieron mis", "no se guardo", "no guarda", "perdi mi racha", "se perdio mi"],
+      "en": ["lost my data", "lost everything", "deleted my", "disappeared", "didn t save", "data loss"],
+      "excepto": ["recupere todo", "got it back"]
+    },
+    {
+      "nombre": "dificil-de-usar",
+      "es": ["confusa", "complicada", "no se entiende", "dificil de usar", "no encuentro", "poco intuitiva", "enredada", "demasiados pasos", "me perdi en"],
+      "en": ["confusing", "hard to use", "not intuitive", "complicated", "can t find", "too many steps"],
+      "excepto": ["facil de usar", "easy to use"]
+    },
+    {
+      "nombre": "soporte",
+      "es": ["soporte", "nadie responde", "no contestan", "atencion al cliente", "servicio al cliente", "nunca respondieron", "sin respuesta", "mande correo", "me ignoraron"],
+      "en": ["customer service", "support team", "no response", "never replied", "ignored my", "no reply"],
+      "excepto": ["buen soporte", "excelente soporte", "soporte rapido", "great support", "support was helpful"]
+    },
+    {
+      "nombre": "acceso",
+      "es": ["no puedo entrar", "no me deja entrar", "iniciar sesion", "contrasena", "me saco de la cuenta", "cuenta bloqueada", "codigo de verificacion", "no reconoce mi correo", "cerro mi sesion"],
+      "en": ["can t log in", "login", "password", "locked out", "verification code", "sign in"],
+      "excepto": ["entre sin problema"]
+    },
+    {
+      "nombre": "avisos",
+      "es": ["notificaciones", "no me avisa", "recordatorios", "recordatorio", "no suena", "no llegan los avisos", "spam de notificaciones", "alarma", "el aviso no llega"],
+      "en": ["notifications", "reminder", "alerts", "push notification", "doesn t notify", "spammy"],
+      "excepto": ["los recordatorios funcionan bien"]
+    },
+    {
+      "nombre": "anuncios",
+      "es": ["anuncios", "publicidad", "comerciales", "anuncio cada", "lleno de anuncios", "demasiada publicidad", "propaganda", "banner", "videos de publicidad"],
+      "en": ["ads", "advertising", "too many ads", "full of ads", "commercials", "adverts"],
+      "excepto": ["sin anuncios", "no ads"]
+    },
+    {
+      "nombre": "cambios-forzados",
+      "es": ["ultima actualizacion", "desde la actualizacion", "la nueva version", "quitaron", "eliminaron la funcion", "cambiaron todo", "antes era mejor", "regresen la", "nuevo diseno"],
+      "en": ["latest update", "new update", "removed the", "they changed", "bring back", "new design"],
+      "excepto": ["la nueva version es mejor"]
+    },
+    {
+      "nombre": "privacidad",
+      "es": ["privacidad", "mis datos personales", "vende mis datos", "permisos de mas", "pide acceso a", "rastreo", "ubicacion", "me espia", "datos a terceros"],
+      "en": ["privacy", "tracking", "sells data", "personal data", "permissions", "spying"],
+      "excepto": ["respeta mi privacidad"]
+    },
+    {
+      "nombre": "conexiones",
+      "es": ["no sincroniza", "sincronizacion", "no se conecta", "integracion", "calendario de google", "exportar", "importar", "no conecta con", "con mi reloj"],
+      "en": ["sync", "syncing", "integration", "export", "import", "doesn t connect"],
+      "excepto": ["sincroniza perfecto"]
+    },
+    {
+      "nombre": "idioma-y-region",
+      "es": ["no esta en espanol", "solo en ingles", "no acepta mi tarjeta", "solo en dolares", "mal traducida", "traduccion", "factura", "en mi pais", "pesos mexicanos", "mercado pago"],
+      "en": ["not in spanish", "only in english", "translation", "my country", "currency", "not available in"],
+      "excepto": ["bien traducida"]
+    }
+  ],
+  "pedidos": {
+    "es": ["ojala", "estaria bien que", "le falta", "deberian agregar", "me gustaria que", "seria genial", "por favor agreguen", "falta una opcion", "quisiera que", "podrian poner", "les pido que"],
+    "en": ["please add", "wish it had", "would love", "it would be nice", "should add", "feature request", "missing a", "i wish"]
+  }
+}

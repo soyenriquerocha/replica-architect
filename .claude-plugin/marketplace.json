@@ -1,0 +1,16 @@
+{
+  "name": "replica-architect",
+  "description": "Replica Architect: el plugin de Claude Code que te entrevista y arma en tu proyecto tu agente de réplicas, para rehacer desde cero y con tu marca la parte que quieres de una app. Serie Architect de tododeia. / Claude Code plugin that interviews you and builds your app-replica agent in your project.",
+  "owner": {
+    "name": "Enrique Rocha",
+    "url": "https://www.tododeia.com"
+  },
+  "plugins": [
+    {
+      "name": "replica-architect",
+      "source": "./",
+      "description": "Tu clon de app con marca propia: entrevista, reconocimiento de fuentes públicas, diseño, construcción, pruebas y despliegue con aprobación.",
+      "category": "productivity"
+    }
+  ]
+}

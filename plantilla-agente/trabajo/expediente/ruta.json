@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "original": "«APP_ORIGINAL»",
+  "tajada": "«TAJADA»",
+  "carpeta_app": "«CARPETA_APP»",
+  "perfil_stack": "«PERFIL_STACK»",
+  "etapas": {
+    "reconocer": {
+      "estado": "pendiente"
+    },
+    "oportunidad": {
+      "estado": "pendiente"
+    },
+    "marca-propia": {
+      "estado": "pendiente"
+    },
+    "arquitectura": {
+      "estado": "pendiente"
+    },
+    "diseno": {
+      "estado": "pendiente"
+    },
+    "construir": {
+      "estado": "pendiente"
+    },
+    "backend": {
+      "estado": "pendiente"
+    },
+    "pruebas": {
+      "estado": "pendiente"
+    },
+    "paridad": {
+      "estado": "pendiente"
+    },
+    "lanzamiento": {
+      "estado": "pendiente"
+    },
+    "despliegue": {
+      "estado": "pendiente"
+    }
+  },
+  "siguiente": "reconocer"
+}

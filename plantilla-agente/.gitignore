@@ -1,0 +1,12 @@
+# Llaves: nunca a git
+.env
+.env.*
+!.env.example
+# Copias que deja el instalador antes de pisar un archivo
+.respaldo/
+# Capturas de la app original: no se publican ni van al repo
+trabajo/expediente/referencia/
+# Sistema
+.DS_Store
+Thumbs.db
+node_modules/

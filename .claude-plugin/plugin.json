@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "replica-architect",
+  "displayName": "Replica Architect",
+  "version": "1.0.0",
+  "description": "Te entrevista y arma en tu proyecto el agente que reconstruye una app que ya existe con tu propia marca: reconoce lo público, diseña, construye, prueba y despliega solo con tu «sí».",
+  "author": {
+    "name": "Enrique Rocha",
+    "url": "https://www.tododeia.com"
+  },
+  "homepage": "https://github.com/soyenriquerocha/replica-architect",
+  "repository": "https://github.com/soyenriquerocha/replica-architect",
+  "license": "MIT",
+  "keywords": [
+    "tododeia",
+    "claude-code",
+    "agentes",
+    "réplicas",
+    "clon-de-app"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}

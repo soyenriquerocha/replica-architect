@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "nota": "Catálogo de casos traviesos de la skill pruebas: 12 casos en 4 familias más los negativos de cobro. «aplica» dice a qué etiquetas de recorrido (mapa.md) corresponde cada caso; «todos» aplica a cualquiera.",
+  "familias": {
+    "escritura": "Lo que se escribe",
+    "ritmo": "El ritmo",
+    "entorno": "El entorno",
+    "permisos": "Permisos y sesión"
+  },
+  "siempre": ["t01", "t04", "t09", "t10"],
+  "casos": [
+    {
+      "id": "t01",
+      "familia": "escritura",
+      "caso": "campo obligatorio vacío",
+      "aplica": ["formulario"],
+      "pasos": "deja vacío cada campo obligatorio y envía",
+      "esperado": "no se envía; el campo dice qué falta, en llano, y el foco va a él",
+      "automatizable": true
+    },
+    {
+      "id": "t02",
+      "familia": "escritura",
+      "caso": "texto de 500 caracteres con acentos, ñ y emojis",
+      "aplica": ["formulario"],
+      "pasos": "pega 500 caracteres con acentos, ñ y emojis en cada campo de texto y guarda",
+      "esperado": "se guarda completo o avisa el límite antes de enviar; se ve igual al volver a abrirlo",
+      "automatizable": true
+    },
+    {
+      "id": "t03",
+      "familia": "escritura",
+      "caso": "números raros: cero, negativo, decimal con coma, 29 de febrero",
+      "aplica": ["formulario"],
+      "pasos": "escribe 0, -1, 2,5 y la fecha 29/02 en los campos de número y fecha",
+      "esperado": "acepta lo válido, rechaza lo inválido con un mensaje claro y no truena",
+      "automatizable": true
+    },
+    {
+      "id": "t04",
+      "familia": "ritmo",
+      "caso": "doble clic o doble envío",
+      "aplica": ["formulario", "cobro"],
+      "pasos": "toca dos veces seguidas el botón de enviar o pagar",
+      "esperado": "se crea o se cobra una sola vez; el botón se desactiva mientras espera",
+      "automatizable": true
+    },
+    {
+      "id": "t05",
+      "familia": "ritmo",
+      "caso": "atrás y recargar a media tarea",
+      "aplica": ["todos"],
+      "pasos": "a la mitad del recorrido, toca atrás y luego recarga la página",
+      "esperado": "no se pierde lo guardado ni se duplica; la pantalla se entiende",
+      "automatizable": true
+    },
+    {
+      "id": "t06",
+      "familia": "ritmo",
+      "caso": "dos pestañas con la misma cuenta",
+      "aplica": ["formulario", "sesion"],
+      "pasos": "abre el recorrido en dos pestañas y cambia lo mismo en las dos",
+      "esperado": "la segunda ve el cambio o recibe un aviso claro; nada se pierde en silencio",
+      "automatizable": true
+    },
+    {
+      "id": "t07",
+      "familia": "entorno",
+      "caso": "conexión lenta",
+      "aplica": ["todos"],
+      "pasos": "simula una red lenta en las herramientas del navegador y recorre el camino feliz",
+      "esperado": "hay estado de carga, nada salta de lugar y no se envía dos veces",
+      "automatizable": true
+    },
+    {
+      "id": "t08",
+      "familia": "entorno",
+      "caso": "sin conexión a medio envío",
+      "aplica": ["formulario", "cobro", "archivo"],
+      "pasos": "corta la red justo después de tocar enviar",
+      "esperado": "avisa que no se guardó (o que se mandará al volver) y no deja datos a medias",
+      "automatizable": true
+    },
+    {
+      "id": "t09",
+      "familia": "entorno",
+      "caso": "375 px de ancho, con el teclado del celular abierto si hay campos",
+      "aplica": ["todos"],
+      "pasos": "recorre a 375 px; en cada campo, abre el teclado",
+      "esperado": "sin barra horizontal; el botón principal sigue visible o se alcanza desplazando",
+      "automatizable": true
+    },
+    {
+      "id": "t10",
+      "familia": "permisos",
+      "caso": "sesión vencida",
+      "aplica": ["todos"],
+      "pasos": "con la página abierta, cierra la sesión en otra pestaña y sigue",
+      "esperado": "pide entrar otra vez sin perder lo escrito y regresa al mismo lugar",
+      "automatizable": true
+    },
+    {
+      "id": "t11",
+      "familia": "permisos",
+      "caso": "pedir el dato de otra persona cambiando el id",
+      "aplica": ["formulario", "lista", "sesion", "archivo"],
+      "pasos": "con una segunda cuenta, cambia el id en la dirección o en la petición por uno de la primera",
+      "esperado": "responde «no tienes permiso» sin mostrar nada del dato ajeno",
+      "automatizable": true
+    },
+    {
+      "id": "t12",
+      "familia": "permisos",
+      "caso": "solo teclado y lector de pantalla",
+      "aplica": ["todos"],
+      "pasos": "recorre todo con Tab, Enter y Esc, con el lector de pantalla encendido",
+      "esperado": "se llega a todo en orden, el foco se ve siempre y cada control dice qué hace",
+      "automatizable": false
+    }
+  ],
+  "negativos": [
+    {
+      "id": "n1",
+      "familia": "cobro",
+      "caso": "pago rechazado con los datos de prueba oficiales del proveedor",
+      "aplica": ["cobro"],
+      "pasos": "paga con los datos de rechazo de la página oficial de pruebas del proveedor",
+      "esperado": "el estado en la base queda «rechazada», la persona ve qué hacer y no se activa nada",
+      "automatizable": true
+    }
+  ]
+}

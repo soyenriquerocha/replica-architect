@@ -1,0 +1,18 @@
+{
+  "propia": {
+    "nombre": "«NOMBRE_CLON»",
+    "dominios": [],
+    "colores": {}
+  },
+  "evitar": {
+    "nombres": [
+      "«APP_ORIGINAL»"
+    ],
+    "dominios": [
+      "«DOMINIO_ORIGINAL»"
+    ],
+    "colores": [],
+    "fuentes": []
+  },
+  "permitidos": []
+}
